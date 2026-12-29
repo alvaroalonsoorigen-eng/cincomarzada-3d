@@ -15,7 +15,7 @@ class Malla { // acumulador de triángulos
   geo () { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); g.setAttribute('aF', new T.Float32BufferAttribute(this.f, 4)); return g }
 }
 export async function levantar (escena, base) {
-  const d = await (await fetch(base + 'data/ciudad.json')).json()
+  const d = await (await fetch(base + 'data/ciudad.json?v=' + __DATOS__)).json()
   const mMuro = mat(MURO); const mTeja = mat(TEJA, { side: T.DoubleSide }); const mPiedra = mat(PIEDRA, { color: 0xc6b192 }); const mLad = mat(LADRILLO, { color: 0xb07a54 }); const mSuelo = mat(SUELO); const mAgua = mat(AGUA)
   const rej = new Map(); const bloques = []
   const apunta = o => { const xs = o.filter((_, i) => i % 2 === 0); const zs = o.filter((_, i) => i % 2); const i = bloques.push(o) - 1
