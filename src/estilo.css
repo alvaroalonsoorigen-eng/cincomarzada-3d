@@ -35,3 +35,5 @@ html:not(.tactil) .mo,.tactil .pc{display:none!important}
 #guia{position:fixed;left:50%;top:max(76px,calc(env(safe-area-inset-top) + 64px));transform:translateX(-50%);background:var(--papel);color:var(--tinta);border-radius:4px;padding:8px 16px;min-height:44px;line-height:1.2;box-shadow:0 6px 24px rgba(0,0,0,.4);max-width:calc(100% - 40px)}#guia b{display:block}#guia[hidden]{display:none}
 .ruta{background:#8c1c2b;color:#fff;border-radius:4px;padding:11px 16px;min-height:44px;font-weight:700;width:100%}.ruta:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 .tactil #guia{left:12px;transform:none;max-width:calc(100% - 140px);text-align:left}
+
+.mirando,.mirando *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}#aviso:hover{background:#fff;box-shadow:0 0 0 3px var(--ambar),0 6px 24px rgba(0,0,0,.4)}#aviso kbd{margin-left:6px;border:1px solid currentColor;border-radius:3px;padding:0 6px;font:inherit;font-size:14px}.tactil #aviso kbd{display:none}
