@@ -21,6 +21,6 @@ export function cantero ({ Malla, C, U, N, semilla = 1808, dano = () => 0, limpi
 }
 // junta en una sola malla por material todo lo que cuelga de un grupo
 export function funde (g, escena) {
-  g.updateMatrixWorld(true); const L = new Map(); g.traverse(o => { if (!o.isMesh) return; let q = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); q.applyMatrix4(o.matrixWorld); const con = !!o.material.onBeforeCompile && q.attributes.aF; for (const k of Object.keys(q.attributes)) if (!['position', 'normal', ...(con ? ['aF'] : [])].includes(k)) q.deleteAttribute(k); const m = o.material; if (!L.has(m)) L.set(m, []); L.get(m).push(q) })
+  g.updateMatrixWorld(true); const L = new Map(); g.traverse(o => { if (!o.isMesh) return; let q = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); q.applyMatrix4(o.matrixWorld); const con = Object.hasOwn(o.material, 'onBeforeCompile') && q.attributes.aF; for (const k of Object.keys(q.attributes)) if (!['position', 'normal', ...(con ? ['aF'] : [])].includes(k)) q.deleteAttribute(k); const m = o.material; if (!L.has(m)) L.set(m, []); L.get(m).push(q) })
   for (const [m, l] of L) { const o = new T.Mesh(mergeGeometries(l), m); o.castShadow = o.receiveShadow = true; escena.add(o) }
 }
