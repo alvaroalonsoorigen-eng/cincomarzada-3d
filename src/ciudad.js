@@ -4,6 +4,7 @@ import { mat, MURO, TEJA, SUELO, PIEDRA, LADRILLO, AGUA, CAMINO, HUERTA, TIERRA,
 import { LUGARES } from './lugares.js'
 import { carmen } from './carmen.js'
 import { desnudo } from './arbol.js'
+import { engracia } from './engracia.js'
 import { entorno } from './entorno.js'
 const CEL = 16
 class Malla { // acumulador de triángulos
@@ -67,18 +68,17 @@ export async function levantar (escena, base) {
   const cabos = []
   for (const t of d.tapia) { const P = pol(t); cabos.push(P[0], P[P.length - 1]); for (let i = 0; i < P.length - 1; i++) { const l = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); const n = Math.ceil(l / 24); for (let k = 0; k < n; k++) { const q = j => [P[i][0] + (P[i + 1][0] - P[i][0]) * j / n, P[i][1] + (P[i + 1][1] - P[i][1]) * j / n]; muro(q(k), q(k + 1), 4.6, 0.8); const A = q(k); const B = q(k + 1); const lb = Math.hypot(B[0] - A[0], B[1] - A[1]); lad.push(F(caja(lb + 0.5, 0.16, 1.02), (A[0] + B[0]) / 2, 4.66, (A[1] + B[1]) / 2, -Math.atan2(B[1] - A[1], B[0] - A[0]))) } } }
   const antorchas = []; const puertas = []
-  for (const [n, x, z, , v, h] of d.puertas) { if (/Carmen/.test(n)) { puertas.push([n, x, z]); continue } const [a, b] = cabos.slice().sort((p, q) => Math.hypot(p[0] - x, p[1] - z) - Math.hypot(q[0] - x, q[1] - z)); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const ux = (b[0] - a[0]) / L; const uz = (b[1] - a[1]) / L; const cx = (a[0] + b[0]) / 2; const cz = (a[1] + b[1]) / 2; const pt = t => [cx + ux * t, cz + uz * t]
+  for (const [n, x, z, , v, h] of d.puertas) { if (/Carmen|Engracia/.test(n)) { puertas.push([n, x, z]); continue } const [a, b] = cabos.slice().sort((p, q) => Math.hypot(p[0] - x, p[1] - z) - Math.hypot(q[0] - x, q[1] - z)); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const ux = (b[0] - a[0]) / L; const uz = (b[1] - a[1]) / L; const cx = (a[0] + b[0]) / 2; const cz = (a[1] + b[1]) / 2; const pt = t => [cx + ux * t, cz + uz * t]
     const an = v === 3 ? 3.6 : Math.min(4, L - 3); const pil = 1.5; const tot = v * an + (v + 1) * pil; const dest = v === 3 ? pie : lad
     if (L > tot) { muro(a, pt(-tot / 2), 4.6, 0.8); muro(pt(tot / 2), b, 4.6, 0.8) }
     for (let i = 0; i <= v; i++) { const t = -tot / 2 + pil / 2 + i * (an + pil); const c = pt(t); dest.push(F(caja(pil, h * 0.96, 2.2), c[0], h * 0.48, c[1], -Math.atan2(uz, ux))); const nx = -uz * 1.1; const nz = ux * 1.1; const e = pil / 2; apunta([c[0] - ux * e + nx, c[1] - uz * e + nz, c[0] + ux * e + nx, c[1] + uz * e + nz, c[0] + ux * e - nx, c[1] + uz * e - nz, c[0] - ux * e - nx, c[1] - uz * e - nz])
       if (i < v) { const m = pt(t + (an + pil) / 2); const s = new T.Shape(); const r = an / 2; const y1 = h * 0.96 - (h * 0.62 - r * 0.55); s.moveTo(-r, y1); s.lineTo(-r, 0); s.absarc(0, 0, r, Math.PI, 0, true); s.lineTo(r, y1); s.lineTo(-r, y1); const g = new T.ExtrudeGeometry(s, { depth: 2.2, bevelEnabled: false, curveSegments: 10 }); g.translate(0, 0, -1.1); const y = h * 0.62 - r * 0.55; const q = F(g, m[0], y, m[1], -Math.atan2(uz, ux)); dest.push(q) } }
     const alto = v === 3 ? an + pil * 2 : tot; dest.push(F(caja(tot + 0.6, 0.6, 2.8), cx, h * 0.98, cz, -Math.atan2(uz, ux)), F(caja(alto, h * 0.18, 2), cx, h * 1.1, cz, -Math.atan2(uz, ux))); if (v === 3) dest.push(F(caja(alto + 0.5, 0.45, 2.6), cx, h * 1.2, cz, -Math.atan2(uz, ux)))
     for (const l of [-1, 1]) for (const f of [-1, 1]) { const t = pt(l * (tot / 2 - 0.7)); antorchas.push([t[0] - uz * f * 1.5, 2.6, t[1] + ux * f * 1.5]) } puertas.push([n, cx, cz]) }
-  antorchas.push(...carmen({ escena, apunta, Malla }))
+  antorchas.push(...carmen({ escena, apunta, Malla }), ...engracia({ escena, apunta, Malla }))
   // porches del Mercado, fuente en obras, portada en ruinas de Santa Engracia
   { const [a, b, c, e] = d.soportal; const n = 34; for (let i = 0; i <= n; i++) pie.push(F(caja(0.5, 3.4, 0.5), a + (c - a) * i / n, 1.7, b + (e - b) * i / n)); const L = Math.hypot(c - a, e - b); pie.push(F(caja(L, 0.5, 0.7), (a + c) / 2, 3.6, (b + e) / 2, -Math.atan2(e - b, c - a))) }
   { const [x, z] = d.fuente; pie.push(F(new T.CylinderGeometry(4.2, 4.4, 0.9, 16), x, 0.45, z), F(caja(2.2, 2.6, 2.2), x, 1.6, z)); const o = []; for (let i = 0; i < 8; i++) o.push(x + Math.cos(i * 0.785) * 4.4, z + Math.sin(i * 0.785) * 4.4); apunta(o) }
-  { const [a, b, c, e] = d.portada; muro([a, b], [c, e], 13, 1.4, pie); muro([a, b], [a + 7, b + 24], 6, 1); muro([c, e], [c + 6, e + 22], 3.5, 1) }
   // puente de Piedra
   { const [a, b, c, e] = d.puente; const L = Math.hypot(c - a, e - b); const ang = Math.atan2(e - b, c - a); pie.push(F(caja(L, 1.6, 9), (a + c) / 2, -0.78, (b + e) / 2, -ang)); for (const l of [-1, 1]) muro([a - Math.sin(ang) * 4.3 * l, b + Math.cos(ang) * 4.3 * l], [c - Math.sin(ang) * 4.3 * l, e + Math.cos(ang) * 4.3 * l], 1.1, 0.5, pie); for (let i = 0; i < 8; i++) { const t = (i + 0.5) / 8; pie.push(F(caja(6, 4, 15), a + (c - a) * t, -2.4, b + (e - b) * t, -ang)) } }
   const junta = (l, m) => { const o = new T.Mesh(mergeGeometries(l.map(g => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'aF'].includes(k)) g.deleteAttribute(k); return g })), m); o.castShadow = o.receiveShadow = true; escena.add(o); return o }
@@ -89,7 +89,7 @@ export async function levantar (escena, base) {
   plano(forma([-901, -1200, 3601, -1200, 3601, 3000, -901, 3000], d.ebro), 0, mSuelo, 0); plano(new T.PlaneGeometry(4600, 2600).rotateX(-Math.PI / 2).translate(1350, 0, 700), -2.6, mAgua, 0)
   plano(new T.PlaneGeometry(16000, 16000).rotateX(-Math.PI / 2), -6, mSuelo, 0)
   const recinto = d.tapia.flat(); plano(forma(recinto), 0.04, mSuelo, 1); for (const i of d.islas) plano(forma(i), -1.7, mSuelo, 0)
-  plano(forma(d.zona), 0.045, mat(TIERRA), 1)
+  for (const z of [d.zona, d.zona2]) plano(forma(z), 0.045, mat(TIERRA), 1)
   for (const h of d.huertas) plano(forma(h), 0.055, mat(HUERTA), 1)
   { const m = new Malla(); for (const [w, o] of d.caminos) { const P = pol(o); let s = 0; const L = P.map((p, i) => { const a = P[Math.max(0, i - 1)]; const b = P[Math.min(P.length - 1, i + 1)]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (i) s += Math.hypot(p[0] - a[0], p[1] - a[1]); const e = w / 2; const nx = -(b[1] - a[1]) / l; const nz = (b[0] - a[0]) / l; return [-1, 0, 1].map(k => [[p[0] + nx * e * k, 0, p[1] + nz * e * k], [0, e * k, s, e]]) }); for (let i = 0; i < L.length - 1; i++) for (let k = 0; k < 2; k++) { const [a, b, c, q] = [L[i][k], L[i][k + 1], L[i + 1][k + 1], L[i + 1][k]]; m.tri(a[0], b[0], c[0], a[1], b[1], c[1]); m.tri(a[0], c[0], q[0], a[1], c[1], q[1]) } } const o = new T.Mesh(m.geo(), mat(CAMINO, { side: T.DoubleSide })); o.position.y = 0.075; o.receiveShadow = true; const n = o.geometry.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); escena.add(o) }
   { const m = new Malla(); const E = pol(d.ebro); E.forEach((a, i) => { const b = E[(i + 1) % E.length]; const f = [0, 0, 0, 0]; m.tri([a[0], 0, a[1]], [b[0], -3, b[1]], [b[0], 0, b[1]], f, f, f); m.tri([a[0], 0, a[1]], [a[0], -3, a[1]], [b[0], -3, b[1]], f, f, f) }); const ms = mat(SUELO, { side: T.DoubleSide }); escena.add(new T.Mesh(m.geo(), ms)) }
