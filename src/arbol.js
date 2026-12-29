@@ -1,9 +1,10 @@
 import * as T from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-// Chopo o álamo de paseo a primeros de marzo: tronco, ramas y ramillas, sin hoja
-export function desnudo () {
-  let s = 7; const az = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }; const g = []; const up = new T.Vector3(0, 1, 0)
-  const rama = (p, d, l, r, n) => { const lados = n > 2 ? 6 : n > 1 ? 4 : 3; const c = new T.CylinderGeometry(r * 0.62, r, l, lados, 1, true); c.deleteAttribute('uv'); c.translate(0, l / 2, 0); c.applyQuaternion(new T.Quaternion().setFromUnitVectors(up, d)); c.translate(p.x, p.y, p.z); g.push(c); if (!n) return
-    const k = n === 3 ? 6 : n === 2 ? 4 : 3; for (let i = 0; i < k; i++) { const t = n === 3 ? 0.42 + 0.58 * i / (k - 1) : 0.45 + 0.55 * i / (k - 1); const a = i * 2.4 + az(); const e = new T.Vector3(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.62 + az() * 0.3).add(d).add(new T.Vector3(0, 0.28, 0)).normalize(); rama(p.clone().addScaledVector(d, l * t), e, l * (0.46 + az() * 0.14), r * 0.5 * (1.15 - t * 0.4), n - 1) } }
-  rama(new T.Vector3(), new T.Vector3(0.03, 1, 0.02).normalize(), 6.2, 0.2, 3); return mergeGeometries(g)
+// Chopo o álamo de paseo a primeros de marzo, sin hoja: ramas curvas, ramillas y corteza (aF = contorno, largo, grosor, 0)
+export function desnudo (fino = false, s = 7) {
+  const az = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }; const p = []; const n = []; const f = []; const N = 3
+  const rama = (o, d, l, r, k) => { const niv = N - k; const lad = fino ? [9, 6, 4, 3, 3][niv] : [6, 4, 3, 3][niv]; const seg = fino ? [6, 4, 3, 2, 1][niv] : [2, 1, 1, 1][niv]; const ej = [[o.clone(), r]]; const dir = d.clone(); const q = o.clone(); for (let i = 1; i <= seg; i++) { dir.add(new T.Vector3(az() - 0.5, (niv ? 0.22 : 0.05), az() - 0.5).multiplyScalar(niv ? 0.42 : 0.07)).normalize(); q.addScaledVector(dir, l / seg); ej.push([q.clone(), r * (1 - 0.6 * i / seg)]) }
+    const e1 = new T.Vector3(1, 0, 0.3).cross(d).normalize(); const e2 = d.clone().cross(e1).normalize(); const pt = (i, j) => { const a = j / lad * 6.2832; const v = e1.clone().multiplyScalar(Math.cos(a)).addScaledVector(e2, Math.sin(a)); const b = niv || i ? 1 : 1.5 + 0.25 * Math.sin(a * 3); return [ej[i][0].clone().addScaledVector(v, ej[i][1] * b), v, [a * Math.max(r, 0.03), l * i / seg, r, 0]] }
+    for (let i = 0; i < seg; i++) for (let j = 0; j < lad; j++) { const [a, b, c, e] = [pt(i, j), pt(i, j + 1), pt(i + 1, j + 1), pt(i + 1, j)]; for (const v of [a, c, b, a, e, c]) { p.push(...v[0].toArray()); n.push(...v[1].toArray()); f.push(...v[2]) } }
+    if (k <= (fino ? -1 : 0)) return; const m = (fino ? [7, 5, 4, 2] : [7, 4, 3])[niv]; for (let i = 0; i < m; i++) { const t = niv ? 0.35 + 0.65 * (i + az() * 0.5) / m : 0.42 + 0.58 * i / (m - 1); const x = Math.min(seg - 1, Math.floor(t * seg)); const u = t * seg - x; const c = ej[x][0].clone().lerp(ej[x + 1][0], u); const a = i * 2.4 + az() * 1.3; const v = e1.clone().multiplyScalar(Math.cos(a)).addScaledVector(e2, Math.sin(a)).multiplyScalar(0.62 + az() * 0.35).add(d).add(new T.Vector3(0, 0.25, 0)).normalize(); rama(c, v, l * (0.42 + az() * 0.18), (ej[x][1] * (1 - u) + ej[x + 1][1] * u) * 0.58, k - 1) } }
+  rama(new T.Vector3(), new T.Vector3(0.03, 1, 0.02).normalize(), 6.2, 0.21, N); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('aF', new T.Float32BufferAttribute(f, 4)); return g
 }

@@ -17,7 +17,6 @@ MON=[ # nombre, planta, altura, tejado
  ('Nuestra Señora del Portillo',rect((456,806),(397,800),(400,773.5),(458,779.5)),16,'nave'),
  ('San Gil',rotate(box(1562,1092,1592,1112),35),15,'nave'),
  ('La Magdalena',rotate(box(2026,1112,2056,1134),35),14,'nave'),
- ('Monjas del Carmen',rect((936,1364),(957,1349),(961,1347),(966,1354),(964,1358),(943,1374)),11,'nave'),
  ('San Miguel',box(1806,1440,1846,1470),14,'nave'),
  ('Teatro',rotate(box(1572,1156,1602,1196),-28),17,'nave'),
 ]
@@ -80,11 +79,12 @@ for p in G:
                 o=r.exterior.coords[:-1]
                 if r.exterior.is_ccw: o=o[::-1]
                 CAS.append([round(H*10),random.randrange(100),*[round(v*10) for xy in o for v in xy]]);n+=1
+EDIF.append(Q(11,30,(936,1364),(959,1348),(966,1357),(943,1374)));EST=['convento']*12+['casa']*6+['nave']*2+['convento']*4+['iglesia'];ES=[]
 for h,s0,q in EDIF:
     q=q.convex_hull;o=q.exterior.coords[:-1]
     if q.exterior.is_ccw: o=o[::-1]
     k=max(range(len(o)),key=lambda i:math.dist(o[i],o[(i+1)%len(o)]));o=o[k:]+o[:k]
-    CAS.append([round(h*10),-s0-1,*[round(v*10) for xy in o for v in xy]]);n+=1
+    ES.append([EST[len(ES)],h,s0,*[round(v*10) for xy in o for v in xy]]);n+=1
 print(len(G),'manzanas',n,'casas',round(sum(p.area for p in G)),'m2')
 cc=lambda P:[round(v,1) for xy in P for v in xy]
 def orden(p):
@@ -136,5 +136,5 @@ for p in G:
             acc+=34
         acc-=L
 json.dump(dict(casas=CAS,mon=[[n,h,t,orden(p)] for n,p,h,t in MON],torres=TOR,puertas=[[n,x,z,round(a,3),v,h] for n,x,z,a,v,h in PTA],tapia=[cc(t) for t in TAPIA],ebro=cc(EBRO),huerva=cc(HUERVA),islas=[cc(i) for i in ISLA],
- puente=[1937,510,1860,714],soportal=[1242,804,1319,684],caminos=[[13,cc(CALLE)],[9,cc(VAL)],[10,cc(PAS)]],huertas=[cc(h) for h in HUE],fuente=[1458,1174],toros=[562,941,36],portada=[1291,1526,1317,1521],arboles=ARB,faroles=FAR),open('public/data/ciudad.json','w'),separators=(',',':'),ensure_ascii=False)
+ puente=[1937,510,1860,714],soportal=[1242,804,1319,684],caminos=[[13,cc(CALLE)],[9,cc(VAL)],[10,cc(PAS)]],huertas=[cc(h) for h in HUE],edif=ES,zona=cc([(859,1409.5),(897.4,1438.4),(903,1443),(908.6,1447.6),(916,1451),(923,1451),(1004,1603),(1016,1420),(1032,1392),(1013,1337),(1003,1322),(984,1240),(880,1240)]),fuente=[1458,1174],toros=[562,941,36],portada=[1291,1526,1317,1521],arboles=ARB,faroles=FAR),open('public/data/ciudad.json','w'),separators=(',',':'),ensure_ascii=False)
 print(len(ARB),'árboles',len(FAR),'faroles');import os;print(os.path.getsize('public/data/ciudad.json')//1024,'KB')
