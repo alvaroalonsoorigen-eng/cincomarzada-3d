@@ -1,0 +1,7 @@
+.DS_Store
+node_modules
+dist/
+datos/*
+!datos/manzanas-1861.json
+__pycache__/
+versiones/

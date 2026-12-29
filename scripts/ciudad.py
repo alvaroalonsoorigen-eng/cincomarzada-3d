@@ -1,0 +1,112 @@
+"""Zaragoza en 1838: de las manzanas del plano de 1861 (Yarza y Gironza) a casas, tapia, puertas, ríos y monumentos.
+Unidades: metros. x al este desde E 675000, z al sur desde N 4614500 (ETRS89, UTM 30N)."""
+import json,math,random
+from shapely.geometry import Polygon,LineString,Point,box
+from shapely.affinity import rotate,translate
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
+random.seed(1838)
+M=[Polygon(a[0],a[1:]).buffer(0) for a in json.load(open('datos/manzanas-1861.json'))]
+rect=lambda *p:Polygon(p)
+MON=[ # nombre, planta, altura, tejado
+ ('Basílica del Pilar',rect((1597,597),(1719,656),(1687,721),(1569,662)),26,'pilar'),
+ ('La Seo',rect((1881,827),(1931,862),(1875,927),(1825,881)),21,'nave'),
+ ('La Lonja',rect((1800,731),(1831,746),(1812,781),(1779,765)),19,'nave'),
+ ('San Felipe',rect((1297,890),(1347,906),(1340,927),(1297,919)),17,'nave'),
+ ('San Pablo',rect((1041.8,768),(987,761),(991.8,720),(1070.5,736.5)),17,'nave'),
+ ('Nuestra Señora del Portillo',rect((456,806),(397,800),(400,773.5),(458,779.5)),16,'nave'),
+ ('San Gil',rotate(box(1562,1092,1592,1112),35),15,'nave'),
+ ('La Magdalena',rotate(box(2026,1112,2056,1134),35),14,'nave'),
+ ('San Miguel',box(1806,1440,1846,1470),14,'nave'),
+ ('Teatro',rotate(box(1572,1156,1602,1196),-28),17,'nave'),
+]
+TOR=[ # nombre, x, z, radio, alto, lados, inclinación
+ ('Torre Nueva',1349.5,889,6.2,80,8,2.6),('Torre de San Pablo',1064,747,4.6,64,8,0),('Torre de La Seo',1860,847,5.2,88,4,0),
+ ('Torre de la Magdalena',2026,1106,4,38,4,0),('Torre de San Gil',1560,1094,4,42,4,0),('Torre de San Miguel',1850,1444,3.6,36,4,0)]
+PTA=[('Puerta del Carmen',904,1445,math.atan2(85,-105),3,8.5),('Puerta de Santa Engracia',1217,1506,math.atan2(27,-43),3,8.5),('Puerta del Portillo',408,770,math.pi/2,1,8),
+ ('Puerta de Sancho',500,474,math.atan2(-60,-66),1,7),('Puerta de San Ildefonso o de la Tripería',1397,549,0,1,7),('Puerta del Ángel',1858,722,0,1,8),
+ ('Puerta del Sol',2213,1043,math.pi/2,1,7),('Puerta Quemada',1868,1470,0,1,7)]
+TAPIA=[[(1240,1520),(1274,1548),(1278,1580),(1294,1593),(1400,1593),(1403,1612),(1457,1630),(1563,1700),(1650,1715),(1737,1653),(1803,1500),(1845,1472),(1861,1470)],
+ [(1875,1470),(1957,1463),(2000,1490),(2113,1490),(2220,1477),(2317,1413),(2350,1353),(2357,1253),(2300,1170),(2216,1052)],
+ [(2213,1035),(2203,950),(2100,828),(1950,752),(1866,720)],[(1850,716),(1731,669),(1587,577),(1404,549)],[(1390,549),(1375,537),(1025,513),(688,470),(525,464),(506,470)],
+ [(495,480),(435,527),(415,612),(414,710),(410,763)],[(406,778),(398,800),(400,900),(452,1013),(610,1245),(643,1277),(765,1354),(859,1409),(898,1441)],[(910,1450),(923,1451),(1004,1603),(1116,1470),(1155,1448),(1197,1493)]]
+VACIO=[ # lo que en 1838 no estaba edificado así
+ rotate(box(1335,1140,1412,1240),32), # palacio de la Diputación, posterior: solar del convento de San Francisco, arruinado en 1808
+ Point(1349.5,889).buffer(9),Point(1458,1174).buffer(16),box(420,480,560,770)]
+mon=unary_union([m[1].buffer(1.2) for m in MON]);vac=unary_union(VACIO)
+tapU=unary_union([LineString(t) for t in TAPIA]).buffer(2.4)
+pta=unary_union([Point(p[1],p[2]).buffer(9) for p in PTA]);tor=unary_union([Point(t[1],t[2]).buffer(t[3]+1.2) for t in TOR])
+M.append(Polygon([(1020,1325),(1132,1325),(1132,1390),(1024,1390)],[[(1034,1336),(1118,1336),(1118,1380),(1036,1380)]]))
+# recupera las esquinas que la detección redondea, dejando siempre calle entre manzanas
+T=STRtree(M);G=[]
+for i,p in enumerate(M):
+    g=p.buffer(2.6,join_style=2,mitre_limit=2.2)
+    for j in T.query(g.buffer(4)):
+        if j!=i: g=g.difference(M[j].buffer(2.6+3.0,join_style=2))
+    g=unary_union([g,p]).simplify(1.7).buffer(0).difference(mon).difference(vac).difference(tapU).difference(pta).difference(tor)
+    for q in getattr(g,'geoms',[g]):
+        q=q.buffer(-1.2,join_style=2).buffer(1.2,join_style=2)
+        for r in getattr(q,'geoms',[q]):
+            if r.geom_type=='Polygon' and r.area>130: G.append(r)
+CAS=[];n=0
+for p in G:
+    c=p.centroid;R=p.minimum_rotated_rectangle.exterior.coords
+    a=max(((math.dist(R[k],R[k+1]),math.degrees(math.atan2(R[k+1][1]-R[k][1],R[k+1][0]-R[k][0]))) for k in range(2)))[1]
+    q=rotate(p,-a,origin=(c.x,c.y));x0,z0,x1,z1=q.bounds;k=max(1,round((z1-z0)/12.5));h=(z1-z0)/k
+    humilde=c.x<1230 and c.y<1010 or c.x>2130
+    for i in range(k):
+        x=x0
+        while x<x1:
+            w=random.uniform(6,11)
+            if x1-x-w<4: w=x1-x+.1
+            l=q.intersection(box(x,z0+i*h,x+w,z0+(i+1)*h));x+=w
+            for r in getattr(l,'geoms',[l]):
+                if r.geom_type!='Polygon' or r.area<14: continue
+                r=Polygon(rotate(r,a,origin=(c.x,c.y)).exterior).simplify(.35)
+                dentro=r.distance(p.exterior)>2.5 and all(r.distance(LineString(o.coords))>2.5 for o in p.interiors)
+                if dentro and random.random()<.42: continue # patio
+                f=random.choice((2,3,3) if humilde else (3,3,4,4)) - (1 if dentro else 0)
+                H=3.4+(f-1)*3.0+random.uniform(-.25,.5)
+                o=r.exterior.coords[:-1]
+                if r.exterior.is_ccw: o=o[::-1]
+                CAS.append([round(H*10),random.randrange(100),*[round(v*10) for xy in o for v in xy]]);n+=1
+print(len(G),'manzanas',n,'casas',round(sum(p.area for p in G)),'m2')
+cc=lambda P:[round(v,1) for xy in P for v in xy]
+def orden(p):
+    o=p.exterior.coords[:-1];return cc(o[::-1] if p.exterior.is_ccw else o)
+EBRO=[(-900,-200),(300,60),(700,40),(1050,110),(1310,281),(1525,375),(1762,437),(1937,506),(2100,562),(2275,650),(2450,737),(2900,1000),(3600,1300),(3600,1900),(2900,1240),(2560,1040),(2400,990),(2220,915),(2110,815),(1960,738),(1860,708),(1735,655),(1590,563),(1405,533),(1025,496),(690,452),(525,446),(420,420),(0,300),(-900,60)]
+HUERVA=[(700,2300),(860,1900),(1062,1702),(1242,1640),(1345,1630),(1448,1642),(1563,1728),(1660,1745),(1740,1700),(1827,1660),(1873,1562),(1940,1532),(2033,1557),(2173,1627),(2340,1573),(2500,1527),(2650,1420),(2715,1270),(2690,1090)]
+ISLA=[[(856,244),(1000,250),(1190,300),(1300,370),(1330,425),(1180,415),(980,350)],[(2030,590),(2130,620),(2195,695),(2100,670)]]
+ARB=[]
+def fila(a,b,off,paso):
+    L=math.dist(a,b);ux,uz=(b[0]-a[0])/L,(b[1]-a[1])/L
+    for i in range(int(L/paso)): ARB.append([round(a[0]+ux*i*paso-uz*off,1),round(a[1]+uz*i*paso+ux*off,1),0])
+for o in(-19,-12,12,19): fila((1424,1212),(1232,1486),o,9)
+for a,b in(((452,1013),(610,1245)),((643,1277),(859,1409))):
+    for o in(9,17,27): fila(a,b,o,10)
+for o in(-9,-16): fila((2000,1490),(2220,1477),-o,10)
+dens=unary_union([p.buffer(5) for p in G]+[tapU.buffer(5),LineString(HUERVA).buffer(16),Polygon(EBRO).buffer(4),mon,pta.buffer(12)]);IN=Polygon([xy for t in TAPIA for xy in t]).buffer(0)
+from shapely.prepared import prep
+D=prep(dens);I=prep(IN);cam=prep(unary_union([LineString([(904,1445),(760,1560),(500,1700)]),LineString([(1217,1506),(1130,1660),(1040,1900)]),LineString([(408,770),(120,790)])]).buffer(9))
+while len(ARB)<2300: # olivares y huertas
+    x,z=random.uniform(-100,2900),random.uniform(430,2100);pt=Point(x,z)
+    if D.contains(pt) or cam.contains(pt): continue
+    if I.contains(pt) and random.random()<.72: continue
+    if not I.contains(pt) and z<1250 and x>420 and random.random()<.5: continue
+    ARB.append([round(x,1),round(z,1),1])
+# faroles: en esquinas y a lo largo de las calles, pegados a fachada
+FAR=[];U=STRtree(G)
+for p in G:
+    o=list(p.exterior.coords)[:-1];acc=random.uniform(0,30)
+    for i in range(len(o)):
+        a,b=o[i],o[(i+1)%len(o)];L=math.dist(a,b)
+        while acc<L:
+            t=acc/L;x,z=a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t;nx,nz=-(b[1]-a[1])/L,(b[0]-a[0])/L
+            if p.contains(Point(x+nx,z+nz)): nx,nz=-nx,-nz
+            q=(round(x+nx*.7,1),round(z+nz*.7,1))
+            if IN.contains(Point(q)) and all(math.dist(q,f)>24 for f in FAR): FAR.append(q)
+            acc+=34
+        acc-=L
+json.dump(dict(casas=CAS,mon=[[n,h,t,orden(p)] for n,p,h,t in MON],torres=TOR,puertas=[[n,x,z,round(a,3),v,h] for n,x,z,a,v,h in PTA],tapia=[cc(t) for t in TAPIA],ebro=cc(EBRO),huerva=cc(HUERVA),islas=[cc(i) for i in ISLA],
+ puente=[1937,510,1860,714],soportal=[1242,804,1319,684],fuente=[1458,1174],toros=[562,941,36],portada=[1291,1526,1317,1521],arboles=ARB,faroles=FAR),open('public/data/ciudad.json','w'),separators=(',',':'),ensure_ascii=False)
+print(len(ARB),'árboles',len(FAR),'faroles');import os;print(os.path.getsize('public/data/ciudad.json')//1024,'KB')

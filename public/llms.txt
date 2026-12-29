@@ -1,0 +1,60 @@
+# Cincomarzada 3D (Cincomarzada en 3D)
+
+> Pasea por la Zaragoza de 1838 en 3D y descubre qué pasó en la Cincomarzada: ocho lugares del combate, de noche o de día, con planos antiguos y vista actual. Gratis.
+
+- Autor: Álvaro Alonso Candial. Proyecto personal, no oficial.
+- Publicado: 29 de diciembre de 2026.
+- Fuente histórica principal: Raúl Mayoral Trigo, El cinco de marzo de 1838 en Zaragoza. Institución Fernando el Católico, https://ifc.dpz.es/recursos/publicaciones/33/54/_ebook.pdf
+- Planos: Ayuntamiento de Zaragoza (1809, 1861 y 1880).
+
+## Páginas
+- [Paseo en 3D](https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/)
+- [Qué pasó en la Cincomarzada](https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/)
+
+## Hora a hora
+- Entre las 2:00 y las 3:00: Los carlistas llegan a las afueras. Cruzan el río Huerva con tablones para esquivar el puente y su batería.
+- 4:00: Un grupo escala la tapia y abre la Puerta del Carmen desde dentro.
+- 4:15: Cae la batería de Santa Engracia. Los batallones se reparten por la ciudad.
+- 4:45: Se combate en el Coso y en torno a la Audiencia. Los vecinos disparan y arrojan todo lo que tienen a mano.
+- Entre las 5:00 y las 6:30: La lucha se concentra en la plaza del Mercado y el barrio de San Pablo.
+- 6:36: Sale el sol. Los asaltantes buscan una salida.
+- Entre las 7:00 y las 7:30: Termina el combate en la Puerta del Portillo y en San Pablo.
+
+## Lugares
+- Puerta del Carmen (Hacia las 4:00): Por aquí entra el asalto. Un grupo pequeño, guiado por paisanos de la zona, apoya una escala en la tapia, salta dentro y abre la puerta desde el interior a golpes de hacha y con una reja de arado. Enfrente, en el convento de Capuchinos, había carabineros. Horas después, parte de los carlistas en retirada intentará salir por este mismo punto. https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/#carmen
+- Puerta de Santa Engracia (Hacia las 4:15): Los asaltantes sorprenden la batería que defendía la puerta: una descarga a quemarropa y quedan en su poder los cañones y la pólvora. Ya de día, la puerta se convierte en vía de escape. Los vecinos llegan a disparar tres veces un cañón contra los que huyen. https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/#engracia
+- Plaza de la Constitución (Entre las 4:15 y las 5:00): Los batallones se concentran aquí para repartirse por la ciudad. La fuente de la Princesa, todavía sin terminar, sirve de parapeto. Cerca, en el Principal, resiste un retén. El tambor Ramón Pallarés sale a la calle y toca generala, la llamada a las armas, hasta que una bala le agujerea la caja. https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/#constitucion
+- El Coso y la Audiencia (Hacia las 4:45): Se combate alrededor de la Audiencia, el antiguo palacio de los Luna. Desde su tejado y desde las casas de enfrente se dispara contra los carlistas que avanzan por el Coso. En otras casas, los vecinos arrojan tejas, muebles, y agua y aceite hirviendo. En la misma calle, el general Esteller queda encerrado en Capitanía. Al día siguiente será linchado por una multitud que lo cree traidor. Después se le declaró inocente. https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/#coso
+- Plaza del Mercado (Entre las 5:00 y las 6:30): Más de doscientos carlistas ocupan los porches de la plaza, con la cárcel y el arco de Toledo a un paso. Labradores y artesanos del barrio, con Melchor Luna «Chorizo» entre los más señalados, los desalojan casa por casa. En la calle Nueva se levanta una barricada con colchones. https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/#mercado
+- Iglesia de San Pablo (Hacia las 6:30): Un batallón carlista no recibe la orden de retirada y queda aislado en el barrio. Se refugia en la iglesia, rodeado por los vecinos, y acaba rindiéndose. En la cercana calle de San Blas se entregan otros 73 soldados y dos oficiales. https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/#sanpablo
+- San Felipe y la Torre Nueva (Durante la retirada): Una compañía carlista queda en la plaza, al pie de la torre inclinada, y tiene que abrirse paso hacia la puerta del Carmen. Según el relato que recoge el historiador Raúl Mayoral, salieron 130 hombres y se perdieron 80 por el camino. https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/#sanfelipe
+- Puerta del Portillo (Hacia las 7:00): Es el final más sangriento. Los que huyen llegan a la puerta y la encuentran cerrada: 37 mueren contra ella. Desde el cercano cuartel también se combate. Entre las siete y las siete y media, la ciudad vuelve a estar en manos de los vecinos. https://alvaroalonsoorigen-eng.github.io/cincomarzada-3d/que-paso-en-la-cincomarzada/#portillo
+
+## Preguntas frecuentes
+### ¿Qué es la Cincomarzada?
+Es la fiesta con la que Zaragoza recuerda cada 5 de marzo que sus vecinos expulsaron a las tropas carlistas que habían entrado en la ciudad en la madrugada del 5 de marzo de 1838, durante la Primera Guerra Carlista.
+
+### ¿Qué pasó el 5 de marzo de 1838 en Zaragoza?
+Hacia las cuatro de la madrugada, las fuerzas del jefe carlista Juan Cabañero saltaron la tapia, abrieron la Puerta del Carmen y ocuparon parte de la ciudad. Los vecinos, la Milicia Nacional y los pocos militares que había las combatieron calle por calle. Hacia las siete y media ya las habían expulsado o apresado.
+
+### ¿Por qué se llama calle Cinco de Marzo?
+La calle Cinco de Marzo, junto al paseo de la Independencia, lleva el nombre de esta jornada. Ya aparece así en el plano de la ciudad de 1861.
+
+### ¿Cuántos muertos hubo en la Cincomarzada?
+Las cifras cambian según el parte. Entre los defensores se cuentan 11 muertos y unos 52 heridos. Entre los carlistas, unos 200 muertos, 217 según un parte del 21 de marzo, y alrededor de 700 prisioneros.
+
+### ¿Por qué Zaragoza es «Siempre Heroica»?
+La Corona concedió a la ciudad el título de Siempre Heroica por la defensa del 5 de marzo de 1838.
+
+### ¿Quién era el general Esteller?
+Juan Bautista Esteller mandaba en la plaza aquella noche y quedó encerrado en Capitanía. El 6 de marzo una multitud que lo acusaba de traición lo mató. Tiempo después, la justicia militar lo declaró inocente.
+
+### ¿Es verdad lo del chocolate?
+La tradición cuenta que los carlistas pensaban desayunar chocolate en Zaragoza. Es parte de la leyenda de la fiesta, y no un hecho documentado.
+
+### ¿Qué queda hoy de la Zaragoza de 1838?
+Siguen en pie la Puerta del Carmen, la iglesia de San Pablo, el palacio de los Luna en el Coso y la iglesia del Portillo. Han desaparecido la Torre Nueva y las puertas de Santa Engracia y del Portillo.
+
+### ¿Cómo es el paseo en 3D?
+Es gratis y funciona en el navegador del móvil o del ordenador, sin instalar nada. Se puede recorrer de noche, al amanecer o de día, a pie o desde el aire.
+
