@@ -37,3 +37,4 @@ html:not(.tactil) .mo,.tactil .pc{display:none!important}
 .tactil #guia{left:12px;transform:none;max-width:calc(100% - 140px);text-align:left}
 
 .mirando,.mirando *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}#aviso:hover{background:#fff;box-shadow:0 0 0 3px var(--ambar),0 6px 24px rgba(0,0,0,.4)}#aviso kbd{margin-left:6px;border:1px solid currentColor;border-radius:3px;padding:0 6px;font:inherit;font-size:14px}.tactil #aviso kbd{display:none}
+#fijo{display:none;position:fixed;left:50%;top:14px;transform:translateX(-50%);background:rgba(12,17,32,.85);padding:10px 16px;border-radius:5px;pointer-events:none;font-weight:700}.fijo #fijo{display:block}.fijo #clic{display:none}#nueva{position:fixed;z-index:9;left:50%;top:12px;transform:translateX(-50%);background:var(--ambar);color:var(--tinta);font-weight:700;border-radius:4px;padding:12px 18px;min-height:46px}
