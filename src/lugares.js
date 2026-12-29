@@ -1,8 +1,9 @@
 // Los ocho lugares. x, z en metros sobre el plano; desde: dónde aparece quien lo visita. Texto propio a partir de R. Mayoral Trigo (IFC, 2014), págs. 92 a 120.
 export const LUGARES = [
-  { id: 'carmen', n: 'Puerta del Carmen', hora: 'Hacia las 4:00', x: 904, z: 1445, desde: [889, 1466], tiro: 40,
+  { id: 'carmen', n: 'Puerta del Carmen', hora: 'Hacia las 4:00', x: 903, z: 1443, desde: [891, 1459], tiro: 40,
     t: ['Por aquí entra el asalto. Un grupo pequeño, guiado por paisanos de la zona, apoya una escala en la tapia, salta dentro y abre la puerta desde el interior a golpes de hacha y con una reja de arado.',
-      'Enfrente, en el convento de Capuchinos, había carabineros. Horas después, parte de los carlistas en retirada intentará salir por este mismo punto.'],
+      'Enfrente, en el convento de Capuchinos, había carabineros. Horas después, parte de los carlistas en retirada intentará salir por este mismo punto.',
+      'La puerta era casi nueva: se terminó en 1795. En 1838 ya enseñaba las heridas de los Sitios de 1808 y 1809, como hoy.'],
     hoy: 'Es la única puerta de la ciudad que sigue en pie. Está en el paseo de María Agustín.' },
   { id: 'engracia', n: 'Puerta de Santa Engracia', hora: 'Hacia las 4:15', x: 1218, z: 1507, desde: [1229, 1486], tiro: 45,
     t: ['Los asaltantes sorprenden la batería que defendía la puerta: una descarga a quemarropa y quedan en su poder los cañones y la pólvora.',
