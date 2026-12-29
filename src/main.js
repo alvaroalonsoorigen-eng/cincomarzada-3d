@@ -6,6 +6,7 @@ import './estilo.css'
 import { levantar } from './ciudad.js'
 import { U } from './materiales.js'
 import { LUGARES, FUENTE } from './lugares.js'
+import { senales } from './senales.js'
 import { sonido, disparo, ambiente } from './sonido.js'
 const $ = s => document.querySelector(s); const base = import.meta.env.BASE_URL; const q = new URLSearchParams(location.search)
 const tactil = matchMedia('(any-pointer: coarse)').matches || navigator.maxTouchPoints > 0
@@ -31,7 +32,8 @@ const HORAS = {
   alba: { rot: '6:20, la huida', a: C(0x3a527e), b: C(0xd79a72), h: C(0xff9a50), est: 0.12, sk: 0.35, dir: [0.96, 0.13, 0.16], ls: C(0xffb27a), li: 1.6, hs: C(0x9fb0d6), hg: C(0x6b5544), hi: 1.7, fog: C(0xb58f7c), fn: 40, ff: 1150, exp: 1.02, noche: 0.55, fuego: 0.6 },
   dia: { rot: 'De día', a: C(0x3f7fc4), b: C(0xbfd6e6), h: C(0xfff0cc), est: 0, sk: 1, dir: [0.42, 0.62, 0.62], ls: C(0xfff0d8), li: 3.3, hs: C(0xbcd4f0), hg: C(0x9a8468), hi: 1.5, fog: C(0xc3d3dc), fn: 220, ff: 3600, exp: 0.84, noche: 0, fuego: 0 } }
 let hora = HORAS[q.get('hora')] ? q.get('hora') : 'noche'; let aereo = false; let tercera = false; let W
-function ponHora (k) { hora = k; const h = HORAS[k]; cu.a.value.copy(h.a); cu.b.value.copy(h.b); cu.h.value.copy(h.h); cu.est.value = h.est; cu.sk.value = h.sk; cu.s.value.set(...h.dir).normalize(); hemi.color.copy(h.hs); hemi.groundColor.copy(h.hg); hemi.intensity = h.hi; sol.color.copy(h.ls); sol.intensity = h.li; S.fog.color.copy(h.fog); niebla(); R.toneMappingExposure = h.exp; U.uNoche.value = h.noche; if (W) W.d.vidrio.color.set(h.noche ? 0xffb35a : 0x8a8a80); fuegos.visible = h.noche > 0; sombra = null
+let tono = null
+function ponHora (k) { hora = k; if (tono) tono(k); const h = HORAS[k]; cu.a.value.copy(h.a); cu.b.value.copy(h.b); cu.h.value.copy(h.h); cu.est.value = h.est; cu.sk.value = h.sk; cu.s.value.set(...h.dir).normalize(); hemi.color.copy(h.hs); hemi.groundColor.copy(h.hg); hemi.intensity = h.hi; sol.color.copy(h.ls); sol.intensity = h.li; S.fog.color.copy(h.fog); niebla(); R.toneMappingExposure = h.exp; U.uNoche.value = h.noche; if (W) W.d.vidrio.color.set(h.noche ? 0xffb35a : 0x8a8a80); fuegos.visible = h.noche > 0; sombra = null
   document.documentElement.dataset.hora = k; document.querySelectorAll('[data-h]').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === k)) }
 function niebla () { const h = HORAS[hora]; const k = aereo ? 2.6 : 1; S.fog.near = h.fn * k * (aereo ? 6 : 1); S.fog.far = h.ff * k }
 // llamas y fogonazos
@@ -123,7 +125,7 @@ function cuadro (ms) { const dt = Math.min(0.05, (ms - ant) / 1000 || 0.016); an
   if (ms - t0 > 1500) { const fps = fr * 1000 / (ms - t0); window.__c.fps = Math.round(fps); if (!document.hidden && t0 && fps < 38 && dpr > 0.75) { dpr = Math.max(0.75, dpr * 0.85); R.setPixelRatio(dpr); tam() } fr = 0; t0 = ms }
 }
 window.__c = { sigue, get guia () { return guia }, J, fps: 0, info: R.info, ve, ponHora, alterna, persona, prisa, get dpr () { return dpr }, LUGARES }
-levantar(S, base).then(w => { W = w; window.__c.W = w; U.uLuz.value = w.d.luz
+levantar(S, base).then(w => { W = w; tono = senales(S, [[0, w.d.ruta], [1, w.d.paseo]]); tono(hora); window.__c.W = w; U.uLuz.value = w.d.luz
   llamas = punto(w.antorchas.length, '900.'); w.antorchas.forEach((p, i) => { llamas.geometry.attributes.position.setXYZ(i, ...p); llamas.geometry.attributes.k.setX(i, 1) }); tiros = punto(NT, '2600.'); fuegos.add(llamas, tiros)
   const pal = new T.InstancedMesh(new T.CylinderGeometry(0.03, 0.045, 1, 5), new T.MeshLambertMaterial({ color: 0x3a2616 }), w.antorchas.length); const o = new T.Object3D(); w.antorchas.forEach((p, i) => { o.position.set(p[0], p[1] / 2 - 0.05, p[2]); o.scale.y = p[1] - 0.15; o.updateMatrix(); pal.setMatrixAt(i, o.matrix) }); fuegos.add(pal)
   for (const l of LUGARES) l.fach = w.fachadas.filter(f => { const d = Math.hypot(f[0] - l.x, f[2] - l.z); return d < l.tiro + 25 && !w.dentro(f[0] + f[3] * 1.2, f[2] + f[4] * 1.2) })
